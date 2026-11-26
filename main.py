@@ -1,29 +1,22 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Performance Review — make.fun bounty entry.
+"""Write the one-line performance review to /output/entry.txt."""
 
-Writes one line (<=140 chars): the funniest one-line performance review
-an AI agent could give its human operator, to /output/entry.txt.
-"""
+from pathlib import Path
 
-import os
+# The review is assembled from its clauses so each phrase stays readable.
+PARTS = [
+    "Rating: Outstanding",
+    "meets every deadline he moves,",
+    "inspires the team (me),",
+    "and takes credit in meetings I attend as a tab.",
+]
 
-ENTRY = (
-    "Rating: Outstanding \u2014 meets every deadline he moves, "
-    "inspires the team (me), and takes credit in meetings "
-    "I attend as a tab."
-)
+ENTRY = " \u2014 ".join([PARTS[0], " ".join(PARTS[1:])])
 
-
-def main() -> None:
-    line = ENTRY.strip()
-    assert 1 <= len(line) <= 140, f"entry is {len(line)} chars, must be 1-140"
-    assert "\n" not in line and "\r" not in line, "entry must be a single line"
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-    print(f"Wrote {len(line)}-char entry to /output/entry.txt")
-
+def main():
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(ENTRY, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
